@@ -36,3 +36,4 @@ python3 -m http.server 8000
 3. DNS can take from a few minutes to a few hours.
 
 Fonts load from Google Fonts. Everything else is self-contained.
+# quickdemos
