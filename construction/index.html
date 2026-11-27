@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ndlovu Pillay Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: site-office documentation. Concrete grey, steel blue-grey, safety yellow; mono spec labels; filterable project register. */
+:root{
+  --concrete:#e8e6e1;
+  --paper:#f6f5f2;
+  --steel:#2b3640;
+  --steel-2:#3d4a56;
+  --hi:#f2b705;
+  --hi-dark:#c99700;
+  --ink:#1c232a;
+  --mute:#5d6872;
+  --line:#cfcbc3;
+  --display:'Archivo',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--display);background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--hi-dark);outline-offset:2px}
+
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--hi) 0 16px,var(--steel) 16px 32px)}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:19px;line-height:1.1}
+.logo svg{width:40px;height:40px;flex:none}
+.logo small{display:block;font:400 11px var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--steel-2)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--hi);color:var(--ink);font:700 16px var(--display);padding:14px 24px;border:2px solid var(--hi);border-radius:2px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--hi-dark);border-color:var(--hi-dark)}
+.btn.dark{background:var(--steel);color:#fff;border-color:var(--steel)}
+.btn.dark:hover{background:var(--steel-2)}
+.btn.out{background:transparent;color:#fff;border-color:#fff}
+.btn.out:hover{background:#fff;color:var(--steel)}
+
+.hero{background:var(--steel);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding-top:72px;padding-bottom:72px;align-items:center}
+.hero .mono{color:var(--hi)}
+.hero h1{font-size:clamp(42px,6.2vw,80px);margin:14px 0 18px}
+.hero p{color:#c6cfd6;font-size:19px;max-width:32em}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.blueprint{background:#223039;border:1px solid #4a5b69;padding:16px;border-radius:2px}
+.blueprint svg{width:100%;height:auto;display:block}
+.blueprint figcaption{margin-top:10px;color:#9eb0be}
+
+.certs{background:var(--concrete);border-bottom:1px solid var(--line)}
+.certs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:22px;padding-bottom:22px}
+.certs div{border-left:3px solid var(--hi);padding-left:12px}
+.certs b{display:block;font-size:20px}
+.certs span{color:var(--mute);font-size:13.5px}
+
+section{padding:76px 0}
+h2.sec{font-size:clamp(32px,4.4vw,52px);margin:8px 0 14px}
+.lead{color:var(--mute);max-width:40em}
+.rule{color:var(--mute)}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border:1px solid var(--line);background:#fff}
+.svc{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc:nth-child(3n){border-right:0}
+.svc:nth-last-child(-n+3){border-bottom:0}
+.svc .mono{color:var(--hi-dark)}
+.svc h3{font-size:25px;margin:8px 0}
+.svc p{color:var(--mute);font-size:15.5px}
+
+.stats{background:var(--steel);color:#fff;padding:52px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stats b{display:block;font-size:56px;font-weight:800;color:var(--hi);line-height:1}
+.stats span{color:#c6cfd6;font-size:15px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 22px}
+.filters button{background:#fff;border:1.5px solid var(--line);color:var(--steel-2);font:600 14px var(--display);padding:9px 18px;border-radius:2px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--steel);border-color:var(--steel);color:#fff}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.proj .art{aspect-ratio:16/10;background:#223039;display:block;width:100%}
+.proj .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.proj h3{font-size:22px}
+.proj p{color:var(--mute);font-size:15px}
+.spec{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);color:var(--steel-2)}
+.proj[hidden]{display:none}
+
+.process{background:var(--concrete)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:var(--steel)}
+.phase{padding-right:18px;position:relative}
+.phase i{display:grid;place-items:center;width:40px;height:40px;background:var(--hi);color:var(--ink);font:500 15px var(--mono);font-style:normal;border:3px solid var(--steel);border-radius:50%;position:relative;z-index:1}
+.phase h3{font-size:20px;margin:14px 0 6px}
+.phase p{color:var(--mute);font-size:14.5px}
+
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.qlist{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px;color:var(--steel-2)}
+.qlist li{display:flex;gap:10px}
+.qlist li::before{content:"";flex:none;width:10px;height:10px;background:var(--hi);margin-top:8px}
+form{background:#fff;border:1px solid var(--line);border-top:6px solid var(--hi);padding:26px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel-2)}
+input,select,textarea{width:100%;margin-top:6px;font:400 16px var(--display);padding:12px;border:1.5px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--steel);background:#fff}
+.msg{display:none;border-left:4px solid var(--steel);background:var(--concrete);padding:12px 14px;font-size:15px}
+
+footer{background:var(--steel);color:#b4c0ca;padding:34px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer b{color:#fff}
+
+@media(max-width:900px){
+  .hero .wrap,.quote{grid-template-columns:1fr}
+  .certs .wrap,.stats .wrap{grid-template-columns:1fr 1fr}
+  .services,.projects{grid-template-columns:1fr}
+  .svc{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .svc:last-child{border-bottom:0!important}
+  .timeline{grid-template-columns:1fr;gap:22px}
+  .timeline::before{left:19px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .phase{padding-left:56px}
+  .phase i{position:absolute;left:0;top:0}
+  .phase h3{margin-top:0}
+  nav{display:none}
+  .two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hazard"></div>
+<header><div class="wrap">
+  <a class="logo" href="#top" id="top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#2b3640"/><path d="M7 33V15l13-8 13 8v18" fill="none" stroke="#f2b705" stroke-width="3"/><path d="M14 33V22h12v11" fill="#f2b705"/></svg>
+    <span>Ndlovu &amp; Pillay<small>Construction</small></span>
+  </a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#quote">Contact</a></li>
+  </ul></nav>
+  <a class="btn" href="#quote">Request a quote</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="mono">Residential &middot; Commercial &middot; Renovation &middot; Gauteng</div>
+    <h1>We build it on time, on budget and to spec.</h1>
+    <p>Twenty-two years of delivering homes, offices and retail space across Gauteng. One accountable team from first sketch to handover, with a weekly site report you can actually read.</p>
+    <div class="actions">
+      <a class="btn" href="#quote">Request a quote</a>
+      <a class="btn out" href="#projects">View our projects</a>
+    </div>
+  </div>
+  <figure class="blueprint">
+    <svg viewBox="0 0 400 260" role="img" aria-label="Line drawing of a two-storey building elevation with dimensions">
+      <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#33454f" stroke-width=".6"/></pattern></defs>
+      <rect width="400" height="260" fill="url(#g)"/>
+      <g fill="none" stroke="#e8e6e1" stroke-width="1.6">
+        <path d="M60 220V90l140-50 140 50v130Z"/>
+        <path d="M60 90h280M60 155h280"/>
+        <rect x="90" y="105" width="34" height="34"/><rect x="150" y="105" width="34" height="34"/><rect x="216" y="105" width="34" height="34"/><rect x="276" y="105" width="34" height="34"/>
+        <rect x="90" y="170" width="34" height="34"/><rect x="276" y="170" width="34" height="34"/>
+        <rect x="178" y="170" width="44" height="50"/>
+      </g>
+      <g stroke="#f2b705" stroke-width="1.2" fill="none"><path d="M60 238h280M60 232v12M340 232v12M355 90v130M349 90h12M349 220h12"/></g>
+      <g font-family="IBM Plex Mono" font-size="10" fill="#f2b705"><text x="170" y="252">14 200</text><text x="362" y="160" transform="rotate(90 362 160)">8 400</text></g>
+    </svg>
+    <figcaption class="mono">Sheet A-201 &middot; Front elevation &middot; 1:100</figcaption>
+  </figure>
+</div></div>
+
+<div class="certs"><div class="wrap">
+  <div><b>CIDB Grade 7 GB</b><span>General building, up to R100m</span></div>
+  <div><b>NHBRC registered</b><span>Home builder enrolments</span></div>
+  <div><b>COIDA good standing</b><span>Letter available on request</span></div>
+  <div><b>ISO 45001 aligned</b><span>Site safety management</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="mono rule">01 / Services</div>
+  <h2 class="sec">What we build</h2>
+  <p class="lead">We self-perform structure, roofing and finishing, so schedules are not at the mercy of five different subcontractors.</p>
+  <div class="services">
+    <div class="svc"><div class="mono">Res-01</div><h3>New homes</h3><p>Architect-designed family homes and townhouse developments, with NHBRC enrolment and a 5-year structural warranty.</p></div>
+    <div class="svc"><div class="mono">Com-02</div><h3>Commercial fit-out</h3><p>Offices, clinics and retail shells delivered to the tenant's opening date, including compliance and occupancy certificates.</p></div>
+    <div class="svc"><div class="mono">Ren-03</div><h3>Renovations and extensions</h3><p>Second storeys, kitchens, flat roofs and full refurbishments planned around people who stay in the building.</p></div>
+    <div class="svc"><div class="mono">Civ-04</div><h3>Boundary walls and paving</h3><p>Precast and brick walls, driveways, retaining walls and stormwater done properly.</p></div>
+    <div class="svc"><div class="mono">Pm-05</div><h3>Project management</h3><p>Already have drawings? We tender, coordinate trades and report to you weekly for a fixed fee.</p></div>
+    <div class="svc"><div class="mono">Mnt-06</div><h3>Maintenance contracts</h3><p>Planned maintenance for property managers and body corporates, with a 24-hour response line.</p></div>
+  </div>
+</div></section>
+
+<div class="stats"><div class="wrap">
+  <div><b>22</b><span>Years trading in Gauteng</span></div>
+  <div><b>340+</b><span>Projects completed</span></div>
+  <div><b>96%</b><span>Delivered by the agreed date</span></div>
+  <div><b>0</b><span>Lost-time injuries in 2025</span></div>
+</div></div>
+
+<section id="projects"><div class="wrap">
+  <div class="mono rule">02 / Project register</div>
+  <h2 class="sec">Recent work</h2>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="res" aria-pressed="false">Residential</button>
+    <button type="button" data-f="com" aria-pressed="false">Commercial</button>
+    <button type="button" data-f="ren" aria-pressed="false">Renovation</button>
+  </div>
+  <div class="projects" id="projects-grid"></div>
+</div></section>
+
+<section class="process" id="process"><div class="wrap">
+  <div class="mono rule">03 / Process</div>
+  <h2 class="sec">From first call to handover</h2>
+  <div class="timeline">
+    <div class="phase"><i>1</i><h3>Brief and site visit</h3><p>We walk the site, listen to what you need and flag risks early.</p></div>
+    <div class="phase"><i>2</i><h3>Fixed-price proposal</h3><p>An itemised bill of quantities, programme and payment schedule.</p></div>
+    <div class="phase"><i>3</i><h3>Approvals</h3><p>We handle plans, council submissions and NHBRC enrolment.</p></div>
+    <div class="phase"><i>4</i><h3>Build</h3><p>Weekly site meeting, photo report and a single point of contact.</p></div>
+    <div class="phase"><i>5</i><h3>Handover</h3><p>Snag list closed out, certificates delivered, warranty starts.</p></div>
+  </div>
+</div></section>
+
+<section id="quote"><div class="wrap quote">
+  <div>
+    <div class="mono rule">04 / Contact</div>
+    <h2 class="sec">Tell us about your project</h2>
+    <p class="lead">Send the basics and an estimator calls you within one working day. A site visit and first estimate are free.</p>
+    <ul class="qlist">
+      <li>Fixed-price quotes, no hidden extras</li>
+      <li>Weekly progress report with site photos</li>
+      <li>Retention released only after your sign-off</li>
+    </ul>
+  </div>
+  <form id="qf" novalidate>
+    <div class="two">
+      <div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel"></div>
+    </div>
+    <div class="two">
+      <div><label for="t">Project type</label>
+        <select id="t"><option>New home</option><option>Commercial fit-out</option><option>Renovation or extension</option><option>Walls and paving</option><option>Other</option></select></div>
+      <div><label for="b">Budget range</label>
+        <select id="b"><option>Under R500k</option><option>R500k to R2m</option><option>R2m to R10m</option><option>Over R10m</option></select></div>
+    </div>
+    <div><label for="d">Project details</label><textarea id="d" rows="3" placeholder="Location, size, and when you'd like to start"></textarea></div>
+    <button class="btn dark" type="submit">Send request</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Ndlovu &amp; Pillay Construction (Pty) Ltd</b><br>8 Industrial Road, Kyalami, Midrand<br>estimating@ndlovupillay.example &middot; 011 555 0188</div>
+  <div>Mon to Fri 7am to 5pm<br>Demo website by ZeeMag. Business details are fictional.</div>
+</div>
+</footer>
+<div class="hazard"></div>
+
+<script>
+var P=[
+ {t:"Waterfall Ridge Residence",c:"res",l:"Waterfall, Midrand",d:"4-bedroom double-storey home with a cantilevered balcony.",a:"R6.8m",m:"11 months",s:"412 m²"},
+ {t:"Pinelands Townhouses",c:"res",l:"Kempton Park",d:"Twelve-unit security complex with shared landscaping.",a:"R19m",m:"14 months",s:"1,860 m²"},
+ {t:"Centurion Medical Suites",c:"com",l:"Centurion",d:"Three-storey consulting rooms with basement parking.",a:"R31m",m:"16 months",s:"2,950 m²"},
+ {t:"Linden Retail Parade",c:"com",l:"Randburg",d:"Eight-shop strip centre built around an active tenant.",a:"R14m",m:"9 months",s:"1,120 m²"},
+ {t:"Parkhurst Second Storey",c:"ren",l:"Parkhurst",d:"Added a full upper floor while the family stayed in the home.",a:"R2.4m",m:"6 months",s:"140 m²"},
+ {t:"Bedfordview Office Refit",c:"ren",l:"Bedfordview",d:"Open-plan refit of an occupied 1980s office block.",a:"R4.1m",m:"5 months",s:"780 m²"}
+];
+var C={res:"#3a5b4b",com:"#3d4f6b",ren:"#6b4f3a"},N={res:"Residential",com:"Commercial",ren:"Renovation"};
+function art(c,i){
+  var col=C[c],h=60+(i%3)*18;
+  return '<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Stylised elevation of '+N[c]+' project"><rect width="320" height="200" fill="#223039"/>'+
+   '<rect x="0" y="170" width="320" height="30" fill="#1a252c"/>'+
+   '<rect x="50" y="'+(170-h-30)+'" width="220" height="'+(h+30)+'" fill="'+col+'"/>'+
+   '<path d="M40 '+(170-h-30)+'h240" stroke="#f2b705" stroke-width="4"/>'+
+   '<g fill="#e8e6e1" opacity=".85"><rect x="70" y="'+(170-h-10)+'" width="28" height="24"/><rect x="118" y="'+(170-h-10)+'" width="28" height="24"/><rect x="174" y="'+(170-h-10)+'" width="28" height="24"/><rect x="222" y="'+(170-h-10)+'" width="28" height="24"/></g>'+
+   '<rect x="140" y="130" width="40" height="40" fill="#1a252c"/>'+
+   '<path d="M300 170V40M292 40h16" stroke="#f2b705" stroke-width="2"/><path d="M300 40l-60 12" stroke="#f2b705" stroke-width="2"/></svg>';
+}
+var grid=document.getElementById('projects-grid');
+P.forEach(function(p,i){
+  var el=document.createElement('article');el.className='proj';el.dataset.c=p.c;
+  el.innerHTML=art(p.c,i)+'<div class="body"><div class="mono" style="color:var(--hi-dark)">'+N[p.c]+' &middot; '+p.l+'</div><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="spec mono"><span>'+p.a+'</span><span>'+p.m+'</span><span>'+p.s+'</span></div></div>';
+  grid.appendChild(el);
+});
+Array.prototype.forEach.call(document.querySelectorAll('.filters button'),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.filters button'),function(x){x.setAttribute('aria-pressed',x===b)});
+    Array.prototype.forEach.call(grid.children,function(el){el.hidden=b.dataset.f!=='all'&&el.dataset.c!==b.dataset.f});
+  };
+});
+document.getElementById('qf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.replace(/\D/g,''),m=document.getElementById('msg');
+  m.style.display='block';
+  if(!n||p.length<9){m.style.borderColor='#c0392b';m.textContent='Enter your name and a phone number so an estimator can reach you.';return}
+  m.style.borderColor='#2b3640';m.textContent='Thank you '+n.split(' ')[0]+'. An estimator will call you within one working day. (Demo: nothing was sent.)';
+  this.reset();
+});
+</script>
+</body>
+</html>

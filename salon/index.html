@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Lune Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: soft lilac boutique. Plum type, rose accent, sage secondary. Tabbed service menu and a working booking panel. */
+:root{
+  --bg:#f7f2f8;
+  --card:#ffffff;
+  --plum:#3d1f45;
+  --plum-2:#5b3a64;
+  --rose:#d4587a;
+  --rose-dark:#b8405f;
+  --sage:#a9c1ad;
+  --sage-soft:#e5eee6;
+  --lilac:#e9dcef;
+  --mute:#76657c;
+  --line:#e2d6e6;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--plum);font-family:var(--sans);line-height:1.6;font-size:17px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(247,242,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:26px;font-weight:500}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:30px;list-style:none;padding:0}
+nav a{text-decoration:none;color:var(--plum-2);font-size:15.5px}
+nav a:hover{color:var(--rose)}
+.btn{display:inline-block;background:var(--rose);color:#fff;font:500 16px var(--sans);padding:13px 28px;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--rose-dark)}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.btn.ghost:hover{background:var(--plum);color:#fff}
+
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.hero h1{font-size:clamp(44px,6vw,78px);margin:14px 0 18px;letter-spacing:-.01em}
+.hero h1 em{color:var(--rose);font-style:italic}
+.hero p{color:var(--mute);font-size:19px;max-width:30em}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .note{margin-top:22px;font-size:14.5px;color:var(--mute)}
+.arch{position:relative;aspect-ratio:4/5;max-width:430px;margin-left:auto;width:100%}
+.arch .a1{position:absolute;inset:0;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,#d9bfe3 0%,#c68aa3 55%,#a9c1ad 120%)}
+.arch .a2{position:absolute;left:-28px;bottom:36px;width:42%;aspect-ratio:1;border-radius:50%;background:var(--sage);opacity:.9}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;right:-6px;bottom:44px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 12px 28px rgba(61,31,69,.18);font-size:14px}
+.badge b{display:block;font-family:var(--serif);font-size:22px}
+
+.strip{background:var(--plum);color:#e9dcef}
+.strip .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;font-size:15px}
+
+section{padding:80px 0}
+h2.sec{font-size:clamp(34px,4.6vw,54px);margin:10px 0 12px}
+.lead{color:var(--mute);max-width:36em}
+
+.menu-box{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-top:36px}
+.cats{display:flex;flex-direction:column;gap:6px}
+.cat{text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:14px 18px;font:500 17px var(--sans);color:var(--plum-2);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.cat small{font-weight:400;color:var(--mute);font-size:13px}
+.cat[aria-selected="true"]{background:var(--card);border-color:var(--line);color:var(--plum);box-shadow:0 8px 20px rgba(61,31,69,.07)}
+.items{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 28px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item h3{font-size:22px}
+.item p{color:var(--mute);font-size:15px;grid-column:1}
+.item .pr{grid-row:1/3;grid-column:2;text-align:right;font-family:var(--serif);font-size:22px;align-self:center}
+.item .pr small{display:block;font:400 13px var(--sans);color:var(--mute)}
+
+.book-sec{background:var(--lilac)}
+.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.panel{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 18px 40px rgba(61,31,69,.1);display:grid;gap:18px}
+.panel h3{font-size:26px}
+label,.lbl{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+select,input{width:100%;font:400 16px var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--plum)}
+select:focus,input:focus{outline:none;border-color:var(--rose)}
+.days,.times{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font:500 15px var(--sans);color:var(--plum);cursor:pointer;text-align:center;line-height:1.2}
+.pill small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.pill[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.pill[aria-pressed="true"] small{color:#d9c5df}
+.pill[disabled]{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.summary{background:var(--sage-soft);border-radius:14px;padding:14px 16px;font-size:15px;display:none}
+.summary b{font-family:var(--serif);font-size:18px}
+.confirm{display:none;background:var(--sage-soft);border-left:4px solid #5f8a68;border-radius:8px;padding:14px 16px;font-size:15px}
+.err{color:var(--rose-dark);font-size:14px;display:none}
+
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.person{text-align:center}
+.person .ph{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;display:grid;place-items:end center;padding-bottom:18px;font-family:var(--serif);font-size:44px;color:rgba(255,255,255,.95)}
+.person h3{font-size:21px;margin-top:14px}
+.person p{color:var(--mute);font-size:14.5px}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.rev p{font-family:var(--serif);font-size:19px;line-height:1.4}
+.rev cite{display:block;margin-top:14px;font-style:normal;color:var(--mute);font-size:14.5px}
+
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hours{list-style:none;padding:0;margin-top:18px;display:grid;gap:6px;max-width:320px}
+.hours li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding-bottom:6px}
+.map{aspect-ratio:4/3;border-radius:22px;background:linear-gradient(135deg,var(--sage-soft),var(--lilac));position:relative;overflow:hidden;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+
+footer{background:var(--plum);color:#d9c5df;padding:36px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--serif);font-size:20px;font-weight:500}
+
+@media(max-width:900px){
+  .hero .wrap,.book,.visit .wrap{grid-template-columns:1fr}
+  .arch{margin:0 auto;max-width:340px}
+  .menu-box{grid-template-columns:1fr}
+  .cats{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .cat{flex:0 0 auto;white-space:nowrap;gap:10px}
+  .team{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr}
+  nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" id="top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 0 24 10 10 0 0 1 0-24Z" fill="#d4587a"/></svg>
+    Maison Lune
+  </a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#menu">Services</a></li>
+    <li><a href="#team">Stylists</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul></nav>
+  <a class="btn" href="#book">Book now</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Hair &middot; Nails &middot; Skin &middot; Makeup</div>
+    <h1>Beauty that feels like <em>time for you</em></h1>
+    <p>A calm, award-winning salon in Cape Town's Gardens. Colour specialists, nail artists and skin therapists, all in one light-filled space with a pot of rooibos waiting.</p>
+    <div class="actions">
+      <a class="btn" href="#book">Book an appointment</a>
+      <a class="btn ghost" href="#menu">View the menu</a>
+    </div>
+    <p class="note">Free consultation with every colour service. Bridal packages available.</p>
+  </div>
+  <div class="arch" aria-hidden="true">
+    <div class="a1"></div>
+    <div class="a2"></div>
+    <svg viewBox="0 0 400 500"><g fill="none" stroke="#fff" stroke-width="2" opacity=".55"><path d="M200 120c-40 40-40 120 0 180s40 100 0 130"/><path d="M200 120c40 40 40 120 0 180s-40 100 0 130"/><circle cx="200" cy="90" r="30"/></g></svg>
+    <div class="badge"><b>4.9</b>from 860 reviews</div>
+  </div>
+</div></div>
+
+<div class="strip"><div class="wrap">
+  <span>Open Tue to Sat, 8:30am to 6pm</span>
+  <span>14 Kloof Street, Gardens, Cape Town</span>
+  <span>Cards, EFT and SnapScan accepted</span>
+</div></div>
+
+<section id="menu"><div class="wrap">
+  <div class="kicker">Service menu</div>
+  <h2 class="sec">Treatments, priced openly</h2>
+  <p class="lead">Prices are starting points and depend on hair length and the treatment. Your stylist confirms before they begin.</p>
+  <div class="menu-box">
+    <div class="cats" role="tablist" aria-label="Service categories" id="cats"></div>
+    <div class="items" id="items" role="tabpanel" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="book-sec" id="book"><div class="wrap book">
+  <div>
+    <div class="kicker">Book online</div>
+    <h2 class="sec">Reserve your chair in under a minute</h2>
+    <p class="lead">Pick a treatment, a day and a time. We confirm by SMS and send a reminder the day before.</p>
+    <p class="lead" style="margin-top:18px">Need to move it? Change your booking free up to 24 hours before.</p>
+  </div>
+  <form class="panel" id="bform" novalidate>
+    <h3>Your appointment</h3>
+    <div>
+      <label for="svc">Treatment</label>
+      <select id="svc"></select>
+    </div>
+    <div>
+      <span class="lbl">Day</span>
+      <div class="days" id="days"></div>
+    </div>
+    <div>
+      <span class="lbl">Time</span>
+      <div class="times" id="times"></div>
+    </div>
+    <div>
+      <label for="nm">Your name</label>
+      <input id="nm" autocomplete="name">
+    </div>
+    <div>
+      <label for="ph">Cell number</label>
+      <input id="ph" type="tel" autocomplete="tel">
+    </div>
+    <div class="summary" id="sum"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">Confirm booking</button>
+    <div class="confirm" id="conf" role="status"></div>
+  </form>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <div class="kicker">Our stylists</div>
+  <h2 class="sec">The hands behind the work</h2>
+  <div class="team">
+    <div class="person"><div class="ph" style="background:linear-gradient(160deg,#d9bfe3,#9a6fb0)">AD</div><h3>Amara Dlamini</h3><p>Creative director, colour and balayage</p></div>
+    <div class="person"><div class="ph" style="background:linear-gradient(160deg,#f0b9c8,#c4587a)">CJ</div><h3>Chloe Jacobs</h3><p>Cutting, styling and bridal hair</p></div>
+    <div class="person"><div class="ph" style="background:linear-gradient(160deg,#c9dccd,#6f9a79)">NM</div><h3>Naledi Mabaso</h3><p>Nail artist, gel and builder overlays</p></div>
+    <div class="person"><div class="ph" style="background:linear-gradient(160deg,#e3d0ea,#7c5589)">FA</div><h3>Fatima Abrahams</h3><p>Skin therapist and makeup artist</p></div>
+  </div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap">
+  <div class="kicker">Kind words</div>
+  <h2 class="sec">Loved by regulars</h2>
+  <div class="reviews">
+    <div class="rev"><p>Amara fixed a box-dye disaster and my hair has never looked this good. I'm booked in for every six weeks.</p><cite>Zoe P., balayage client</cite></div>
+    <div class="rev"><p>My gel set lasted nearly four weeks without a single chip. Naledi's detail work is unreal.</p><cite>Kagiso M., nails</cite></div>
+    <div class="rev"><p>Fatima did my bridal makeup and trial. Stayed perfect through the ceremony, speeches and dancing.</p><cite>Rachel S., bridal makeup</cite></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit" style="background:var(--sage-soft)"><div class="wrap">
+  <div>
+    <div class="kicker">Visit us</div>
+    <h2 class="sec">Find us in Gardens</h2>
+    <p class="lead">14 Kloof Street, Gardens, Cape Town. Free parking behind the building and a short walk from the Gardens Centre.</p>
+    <ul class="hours">
+      <li><span>Tuesday to Friday</span><span>8:30 to 18:00</span></li>
+      <li><span>Saturday</span><span>8:00 to 16:00</span></li>
+      <li><span>Sunday and Monday</span><span>Closed</span></li>
+    </ul>
+  </div>
+  <div class="map" aria-label="Stylised map showing the salon location">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="14" fill="none" opacity=".9"><path d="M-10 90L410 130"/><path d="M120 -10L170 310"/><path d="M-10 220L410 190"/><path d="M290 -10L260 310"/></g><g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M-10 160L410 70"/><path d="M60 -10L40 310"/></g><circle cx="205" cy="148" r="26" fill="#d4587a" opacity=".2"/><path d="M205 128a14 14 0 0 1 14 14c0 10-14 28-14 28s-14-18-14-28a14 14 0 0 1 14-14Z" fill="#d4587a"/><circle cx="205" cy="142" r="5" fill="#fff"/></svg>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Maison Lune Beauty</b><br>14 Kloof Street, Gardens, Cape Town<br>hello@maisonlune.example &middot; 021 555 0166</div>
+  <div>Demo website by ZeeMag.<br>Business details are fictional.</div>
+</div></footer>
+
+<script>
+var M={
+ Hair:{note:"Cut, colour, treatments",items:[
+  ["Cut and blow-dry","Consultation, wash, precision cut and style.","R480","from"],
+  ["Full colour","Single-process colour with gloss and blow-dry.","R950","from"],
+  ["Balayage","Hand-painted lightness, toner and finish. Allow 3 to 4 hours.","R2,200","from"],
+  ["Keratin smoothing","Frizz control that lasts up to 12 weeks.","R1,850","from"],
+  ["Bridal hair","Trial and wedding-day styling with a stylist on site.","R1,600","package"]]},
+ Nails:{note:"Manicure, pedicure, gel",items:[
+  ["Classic manicure","Shape, cuticle care, massage and polish.","R220",""],
+  ["Gel manicure","Long-wear gel colour with cuticle care.","R340",""],
+  ["Builder gel overlay","Strength and length for natural nails.","R480","from"],
+  ["Spa pedicure","Soak, scrub, mask and gel or polish.","R420",""]]},
+ Skin:{note:"Facials and waxing",items:[
+  ["Signature facial","Cleanse, exfoliate, mask and massage. 60 minutes.","R650",""],
+  ["Hydrafacial","Deep cleanse, extraction and hydration. 45 minutes.","R1,100",""],
+  ["Brow shape and tint","Shaping, tint and a clean finish.","R260",""],
+  ["Full leg wax","Warm wax with soothing aftercare.","R360",""]]},
+ Makeup:{note:"Everyday to bridal",items:[
+  ["Evening makeup","Full-face application with lashes.","R550",""],
+  ["Makeup lesson","One-on-one, 90 minutes, take-home face chart.","R900",""],
+  ["Bridal makeup and trial","Trial plus wedding-day application.","R2,400","package"]]}
+};
+var cats=document.getElementById('cats'),items=document.getElementById('items'),svc=document.getElementById('svc');
+function render(k){
+  Array.prototype.forEach.call(cats.children,function(c){c.setAttribute('aria-selected',c.dataset.k===k)});
+  items.innerHTML=M[k].items.map(function(i){
+    return '<div class="item"><h3>'+i[0]+'</h3><p>'+i[1]+'</p><div class="pr">'+i[2]+(i[3]?'<small>'+i[3]+'</small>':'')+'</div></div>';
+  }).join('');
+}
+Object.keys(M).forEach(function(k,idx){
+  var b=document.createElement('button');b.type='button';b.className='cat';b.setAttribute('role','tab');b.dataset.k=k;
+  b.innerHTML=k+'<small>'+M[k].note+'</small>';b.onclick=function(){render(k)};cats.appendChild(b);
+  var g=document.createElement('optgroup');g.label=k;
+  M[k].items.forEach(function(i){var o=document.createElement('option');o.value=i[0];o.textContent=i[0]+'  ('+i[2]+(i[3]?' '+i[3]:'')+')';g.appendChild(o)});
+  svc.appendChild(g);
+});
+render('Hair');
+
+/* Booking: next 6 open days (Tue to Sat) and time slots with a few already taken. */
+var day=null,time=null,days=document.getElementById('days'),times=document.getElementById('times');
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var open=[],d=new Date();d.setDate(d.getDate()+1);
+while(open.length<6){var w=d.getDay();if(w>=2&&w<=6)open.push(new Date(d));d.setDate(d.getDate()+1)}
+function taken(dt,slot){var s=dt.getDate()*7+slot.charCodeAt(0)+slot.charCodeAt(1)+slot.length;return s%4===0}
+var SLOTS=['08:30','09:30','10:30','11:30','13:00','14:00','15:00','16:00','17:00'];
+function lbl(dt){return DN[dt.getDay()]+' '+dt.getDate()+' '+MN[dt.getMonth()]}
+function press(parent,btn){Array.prototype.forEach.call(parent.children,function(c){c.setAttribute('aria-pressed',c===btn)})}
+function drawTimes(){
+  times.innerHTML='';time=null;
+  SLOTS.forEach(function(s){
+    if(day.getDay()===6&&s>='16:00')return;
+    var b=document.createElement('button');b.type='button';b.className='pill';b.textContent=s;b.setAttribute('aria-pressed','false');
+    if(taken(day,s))b.disabled=true;
+    b.onclick=function(){time=s;press(times,b);upd()};times.appendChild(b);
+  });
+  upd();
+}
+open.forEach(function(dt,i){
+  var b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-pressed','false');
+  b.innerHTML=DN[dt.getDay()]+'<small>'+dt.getDate()+' '+MN[dt.getMonth()]+'</small>';
+  b.onclick=function(){day=dt;press(days,b);drawTimes()};days.appendChild(b);
+  if(i===0){day=dt;b.setAttribute('aria-pressed','true')}
+});
+drawTimes();
+function upd(){
+  var s=document.getElementById('sum');
+  if(day&&time){s.style.display='block';s.innerHTML='<b>'+svc.value+'</b><br>'+lbl(day)+' at '+time}else{s.style.display='none'}
+}
+svc.onchange=upd;
+document.getElementById('bform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.replace(/\D/g,''),er=document.getElementById('err'),cf=document.getElementById('conf');
+  cf.style.display='none';er.style.display='block';
+  if(!time){er.textContent='Please choose a time for your appointment.';return}
+  if(!n||p.length<9){er.textContent='Enter your name and a cell number so we can confirm by SMS.';return}
+  er.style.display='none';
+  cf.style.display='block';cf.textContent='Booked, '+n.split(' ')[0]+'. We will see you for '+svc.value.toLowerCase()+' on '+lbl(day)+' at '+time+'. (Demo: nothing was sent.)';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowRight Plumbing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: utility-trade site. Navy header, split hero with quote card, service grid, price transparency strip. */
+:root{
+  --navy:#0b2b4a;
+  --water:#1593bd;
+  --water-soft:#e4f3f9;
+  --alert:#e8590c;
+  --ink:#16222e;
+  --mute:#566676;
+  --paper:#f5f9fb;
+  --line:#d5e2ea;
+  --white:#fff;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Barlow',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.55;font-size:17px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--alert);outline-offset:2px}
+
+.topbar{background:var(--navy);color:#cfe3f0;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.topbar b{color:#fff}
+header.nav{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:26px;text-decoration:none;color:var(--navy)}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 17px var(--body);padding:13px 22px;border-radius:6px;border:0;cursor:pointer;text-decoration:none}
+.btn-alert{background:var(--alert);color:#fff}
+.btn-alert:hover{background:#cf4c07}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-navy{background:var(--navy);color:#fff}
+
+.hero{background:linear-gradient(180deg,var(--navy) 0%,#0f3a62 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;padding-top:64px;padding-bottom:72px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,76px);font-weight:700}
+.hero h1 em{font-style:normal;color:#7fd3ee}
+.hero p.lead{font-size:19px;color:#cfe3f0;max-width:34em;margin-top:18px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ticks{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;list-style:none;padding:0;color:#cfe3f0;font-size:15px}
+.ticks li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd3ee;margin-right:8px}
+.drops{position:absolute;right:-40px;top:-30px;width:340px;opacity:.07;pointer-events:none}
+
+.card{background:#fff;color:var(--ink);border-radius:10px;padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.card h2{font-size:30px;color:var(--navy)}
+.card p.sub{color:var(--mute);font-size:15px;margin:4px 0 16px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:400 16px var(--body);padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--water);outline:none;box-shadow:0 0 0 3px var(--water-soft)}
+.card .btn{width:100%;justify-content:center;margin-top:16px}
+.ok{display:none;background:var(--water-soft);border-left:4px solid var(--water);padding:14px;border-radius:4px;margin-top:14px;font-size:15px}
+
+section{padding:72px 0}
+.eyebrow{font:600 14px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--water)}
+h2.sec{font-size:clamp(32px,4vw,48px);color:var(--navy);margin:6px 0 12px}
+.sec-lead{color:var(--mute);max-width:40em}
+
+.services{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.svc svg{width:38px;height:38px;color:var(--water)}
+.svc h3{font-size:26px;color:var(--navy)}
+.svc p{color:var(--mute);font-size:15.5px}
+.svc .from{margin-top:auto;font-weight:600;font-size:15px;color:var(--navy);padding-top:8px}
+.svc.urgent{border-color:var(--alert);box-shadow:inset 4px 0 0 var(--alert)}
+.svc.urgent svg{color:var(--alert)}
+
+.price{background:var(--navy);color:#fff;padding:44px 0}
+.price .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.price div b{display:block;font:700 40px var(--display);color:#7fd3ee}
+.price div span{color:#cfe3f0;font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;counter-reset:s}
+.step{border-top:4px solid var(--water);padding-top:16px}
+.step::before{counter-increment:s;content:"Step " counter(s);font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--water)}
+.step h3{font-size:28px;color:var(--navy);margin:4px 0 6px}
+.step p{color:var(--mute)}
+
+.areas{background:var(--water-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:#fff;border:1px solid #b9dcea;border-radius:999px;padding:7px 16px;font-weight:500;font-size:15px}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+blockquote{border:1px solid var(--line);border-radius:8px;padding:22px;background:#fff}
+blockquote p{margin-bottom:12px}
+blockquote cite{font-style:normal;font-weight:600;color:var(--navy);font-size:15px}
+blockquote small{display:block;color:var(--mute)}
+.stars{color:#f2a900;letter-spacing:2px;margin-bottom:8px}
+
+.cta{background:var(--alert);color:#fff;text-align:center;padding:56px 0}
+.cta h2{font-size:clamp(34px,5vw,56px)}
+.cta p{margin:8px 0 22px}
+.cta .btn{background:#fff;color:var(--alert);font-size:20px}
+footer{background:#071c31;color:#9fb8cb;padding:36px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .grid,.quotes,.steps{grid-template-columns:1fr}
+  .price .wrap{grid-template-columns:1fr 1fr}
+  nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>Serving Johannesburg, Sandton and the East Rand</span>
+  <span>Emergency line, 24 hours: <b>011 555 0142</b></span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" id="top" aria-label="FlowRight Plumbing home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C20 3 7 17 7 25a13 13 0 0 0 26 0C33 17 20 3 20 3Z" fill="#1593bd"/><path d="M14 26a6 6 0 0 0 6 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    FlowRight Plumbing
+  </a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul></nav>
+  <a class="btn btn-alert" href="#quote">Get a free quote</a>
+</div></header>
+
+<div class="hero">
+  <svg class="drops" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C20 3 7 17 7 25a13 13 0 0 0 26 0C33 17 20 3 20 3Z" fill="#fff"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>Burst pipe? Blocked drain? <em>We're on the way.</em></h1>
+      <p class="lead">Licensed plumbers with fully stocked vans. Most call-outs reach you within 60 minutes, any hour of the day, with a fixed price agreed before we start.</p>
+      <div class="actions">
+        <a class="btn btn-alert" href="tel:0115550142">Call 011 555 0142</a>
+        <a class="btn btn-ghost" href="#services">See our services</a>
+      </div>
+      <ul class="ticks">
+        <li>PIRB registered</li>
+        <li>Certificate of Compliance issued</li>
+        <li>12-month workmanship guarantee</li>
+      </ul>
+    </div>
+    <div class="card" id="quote">
+      <h2>Book a plumber</h2>
+      <p class="sub">Tell us what's wrong. We reply within 15 minutes during the day.</p>
+      <form id="qform" novalidate>
+        <label for="q-name">Your name</label>
+        <input id="q-name" name="name" autocomplete="name" required>
+        <label for="q-phone">Cell number</label>
+        <input id="q-phone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="q-type">What do you need?</label>
+        <select id="q-type" name="type">
+          <option>Burst pipe or leak</option>
+          <option>Blocked drain or toilet</option>
+          <option>Geyser repair or replacement</option>
+          <option>Bathroom or kitchen installation</option>
+          <option>Something else</option>
+        </select>
+        <label for="q-note">Details (optional)</label>
+        <textarea id="q-note" name="note" rows="2" placeholder="Where is it, and how bad is it?"></textarea>
+        <button class="btn btn-alert" type="submit">Request a call back</button>
+        <div class="ok" id="qok" role="status"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="price" id="pricing"><div class="wrap">
+  <div><b>R450</b><span>Call-out fee, credited to the job</span></div>
+  <div><b>60 min</b><span>Average emergency arrival</span></div>
+  <div><b>12 months</b><span>Guarantee on all workmanship</span></div>
+  <div><b>4.9 / 5</b><span>From 1,200+ Google reviews</span></div>
+</div></div>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="eyebrow">What we fix</div>
+  <h2 class="sec">Every plumbing job, done once and done right</h2>
+  <p class="sec-lead">From a dripping tap to a full bathroom refit. Prices below are starting points; you get a fixed quote before work begins.</p>
+  <div class="grid">
+    <article class="svc urgent">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C20 4 9 16 9 24a11 11 0 0 0 22 0C31 16 20 4 20 4Z"/><path d="M17 20l6 8M23 20l-6 8"/></svg>
+      <h3>Emergency leaks</h3>
+      <p>Burst pipes, flooding and overflowing cisterns. We isolate the water first, then repair.</p>
+      <span class="from">24/7 &middot; from R450 call-out</span>
+    </article>
+    <article class="svc">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="5"/><path d="M14 13h12M14 20h12M16 35v3M24 35v3"/></svg>
+      <h3>Geysers</h3>
+      <p>Repair, replacement and installation of electric, solar and heat pump geysers with drip trays and valves.</p>
+      <span class="from">Replacement from R6,800 fitted</span>
+    </article>
+    <article class="svc">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h20a8 8 0 0 1 8 8v0M6 12v6M26 12v-4M34 20v12M20 32h14"/><path d="M12 24l4 4-4 4"/></svg>
+      <h3>Drains and blockages</h3>
+      <p>Camera inspection, high-pressure jetting and electric-eel clearing for kitchens, bathrooms and mainlines.</p>
+      <span class="from">From R750</span>
+    </article>
+    <article class="svc">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h28v4a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8v-4Z"/><path d="M10 20V9a4 4 0 0 1 7-2.5M12 32l-2 4M28 32l2 4"/></svg>
+      <h3>Bathrooms and kitchens</h3>
+      <p>New taps, basins, showers and toilets, or a complete strip-out and refit managed by one team.</p>
+      <span class="from">Free on-site quote</span>
+    </article>
+    <article class="svc">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30l9-9 6 6 15-16"/><path d="M28 11h7v7"/></svg>
+      <h3>Water pressure and saving</h3>
+      <p>Pressure valves, pumps, tank systems and leak detection to cut your municipal bill.</p>
+      <span class="from">Leak detection from R950</span>
+    </article>
+    <article class="svc">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h24v30H8z"/><path d="M14 13l4 4 8-8M14 24h12M14 30h8"/></svg>
+      <h3>Compliance certificates</h3>
+      <p>Certificates of Compliance for property sales, issued by a registered plumber with any repairs completed.</p>
+      <span class="from">From R1,200</span>
+    </article>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2 class="sec">No surprises on the invoice</h2>
+  <div class="steps">
+    <div class="step"><h3>Call or book online</h3><p>Tell us the problem. We give you an arrival window and the name of the plumber coming to you.</p></div>
+    <div class="step"><h3>Fixed price first</h3><p>Your plumber inspects, explains the fault in plain language and quotes a fixed price. You approve before we start.</p></div>
+    <div class="step"><h3>Fixed, tidy, guaranteed</h3><p>We repair, clean up after ourselves and give you a written 12-month guarantee. Pay by card, EFT or cash.</p></div>
+  </div>
+</div></section>
+
+<section class="areas"><div class="wrap">
+  <div class="eyebrow">Where we work</div>
+  <h2 class="sec">Vans in every part of the city</h2>
+  <p class="sec-lead">Eight depots keep our response time short. Not on the list? Call us, we probably still cover you.</p>
+  <div class="chips">
+    <span class="chip">Sandton</span><span class="chip">Randburg</span><span class="chip">Rosebank</span><span class="chip">Bedfordview</span>
+    <span class="chip">Boksburg</span><span class="chip">Germiston</span><span class="chip">Fourways</span><span class="chip">Roodepoort</span>
+    <span class="chip">Midrand</span><span class="chip">Johannesburg CBD</span><span class="chip">Edenvale</span><span class="chip">Benoni</span>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="eyebrow">Reviews</div>
+  <h2 class="sec">What customers say</h2>
+  <div class="quotes">
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Pipe burst on a Sunday night. Thabo was at my door in 40 minutes and had it sorted before 9pm.</p><cite>Nomsa K.</cite><small>Bryanston</small></blockquote>
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Quoted R6,900 for the geyser, charged R6,900. Clean install and they took the old one away.</p><cite>Pieter v. W.</cite><small>Boksburg</small></blockquote>
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Needed a Certificate of Compliance in a hurry for a sale. Done in two days, two small repairs included.</p><cite>Aisha M.</cite><small>Rosebank</small></blockquote>
+  </div>
+</div></section>
+
+<div class="cta"><div class="wrap">
+  <h2>Water where it shouldn't be?</h2>
+  <p>A plumber is available right now.</p>
+  <a class="btn" href="tel:0115550142">Call 011 555 0142</a>
+</div></div>
+
+<footer><div class="wrap">
+  <div><b>FlowRight Plumbing (Pty) Ltd</b><br>14 Kelvin Drive, Woodmead, Johannesburg<br>info@flowright.example</div>
+  <div>Mon to Sun, 24 hours<br>PIRB reg. 0000000 (demo)<br>Demo website by ZeeMag. Business details are fictional.</div>
+</div></footer>
+
+<script>
+document.getElementById('qform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('q-name'),p=document.getElementById('q-phone'),ok=document.getElementById('qok');
+  if(!n.value.trim()||p.value.replace(/\D/g,'').length<9){
+    ok.style.display='block';ok.style.borderColor='#e8590c';ok.style.background='#fdece3';
+    ok.textContent='Please enter your name and a valid cell number so we can call you back.';return;
+  }
+  ok.style.display='block';ok.style.borderColor='#1593bd';ok.style.background='#e4f3f9';
+  ok.textContent='Thanks '+n.value.trim().split(' ')[0]+', a plumber will call you on '+p.value.trim()+' shortly. (Demo: nothing was sent.)';
+  this.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Demos</title>
+<style>
+:root{--bg:#f4f4f2;--ink:#1d2024;--mute:#62686f;--line:#d9d9d4;--card:#fff;--accent:#1d2024;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:56px 20px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;text-wrap:balance}
+p.lead{color:var(--mute);margin:12px 0 32px;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;text-decoration:none;color:inherit;border-top:6px solid var(--c)}
+a.card:hover{box-shadow:0 8px 22px rgba(0,0,0,.08)}
+a.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a.card h2{font-size:22px}
+a.card p{color:var(--mute);font-size:15.5px;margin-top:6px}
+a.card span{display:inline-block;margin-top:12px;font-weight:600;font-size:15px;color:var(--c)}
+footer{margin-top:36px;color:var(--mute);font-size:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Website demos for local businesses</h1>
+  <p class="lead">Four example sites showing the kind of work I build for clients: clear layouts, working forms and booking tools, and fast mobile pages.</p>
+  <div class="grid">
+    <a class="card" style="--c:#1593bd" href="plumbing/"><h2>FlowRight Plumbing</h2><p>Emergency call-outs, transparent pricing and a quote form.</p><span>View demo</span></a>
+    <a class="card" style="--c:#e0401f" href="gym/"><h2>Ironworks Strength Club</h2><p>Class timetable with booking, plan toggle and free-trial signup.</p><span>View demo</span></a>
+    <a class="card" style="--c:#b88a00" href="construction/"><h2>Ndlovu &amp; Pillay Construction</h2><p>Filterable project register, process timeline and quote form.</p><span>View demo</span></a>
+    <a class="card" style="--c:#d4587a" href="salon/"><h2>Maison Lune Beauty</h2><p>Tabbed price menu and a live appointment booking panel.</p><span>View demo</span></a>
+  </div>
+  <footer>All businesses, names and contact details are fictional.</footer>
+</div>
+</body>
+</html>

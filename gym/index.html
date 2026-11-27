@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironworks Strength Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark gym floor. Big condensed type, hot orange-red accent, interactive timetable and plan toggle. */
+:root{
+  --bg:#141518;
+  --panel:#1d1f24;
+  --panel-2:#262930;
+  --line:#33373f;
+  --text:#f2f1ee;
+  --mute:#a3a7b0;
+  --hot:#ff4b2b;
+  --hot-dark:#d93a1d;
+  --steel:#8fb4d9;
+  --display:'Anton','Impact',sans-serif;
+  --body:'Archivo',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;font-size:17px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(20,21,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:30px;height:14px;position:relative}
+.logo i::before,.logo i::after{content:"";position:absolute;top:0;width:7px;height:14px;background:var(--hot)}
+.logo i::before{left:0;box-shadow:0 0 0 0 var(--hot)}
+.logo i::after{right:0}
+.logo i span{position:absolute;left:7px;right:7px;top:5px;height:4px;background:var(--text)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--hot);color:#fff;font:700 15px var(--body);text-transform:uppercase;letter-spacing:.08em;padding:14px 26px;border:0;border-radius:3px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--hot-dark)}
+.btn.line{background:transparent;border:2px solid var(--text)}
+.btn.line:hover{background:var(--text);color:var(--bg)}
+
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(64px,11vw,148px);line-height:.92}
+.hero h1 span{color:var(--hot)}
+.hero p{max-width:30em;color:var(--mute);font-size:19px;margin:22px 0 28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;gap:14px}
+.stat{background:var(--panel);border-left:4px solid var(--hot);padding:16px 20px}
+.stat b{display:block;font:400 44px var(--display)}
+.stat span{color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.plate{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:34px solid #1c1e23;pointer-events:none}
+.plate::after{content:"";position:absolute;inset:100px;border-radius:50%;border:12px solid #1c1e23}
+
+section{padding:80px 0}
+.eyebrow{font:600 13px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--hot)}
+h2.sec{font-size:clamp(40px,6vw,72px);margin:8px 0 14px}
+.lead{color:var(--mute);max-width:38em}
+
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.feat{background:var(--panel);padding:26px}
+.feat h3{font-size:26px;margin:10px 0 8px}
+.feat p{color:var(--mute);font-size:15.5px}
+.feat svg{width:34px;height:34px;color:var(--hot)}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:30px 0 16px;padding-bottom:4px}
+.tab{flex:0 0 auto;background:var(--panel);color:var(--mute);border:1px solid var(--line);font:600 14px var(--body);text-transform:uppercase;letter-spacing:.08em;padding:11px 20px;border-radius:3px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.sched{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:90px 1fr auto auto;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:16px 20px;border-radius:3px}
+.slot time{font:400 26px var(--display);letter-spacing:.04em}
+.slot h3{font-size:24px}
+.slot small{display:block;color:var(--mute);font:400 14px var(--body);text-transform:none;letter-spacing:0;margin-top:3px}
+.lvl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.lvl.all{color:#7fd9a0;border-color:#2d5a41}
+.lvl.int{color:#f3c36a;border-color:#6a5326}
+.lvl.adv{color:#ff8a72;border-color:#6a3126}
+.book{background:transparent;border:1.5px solid var(--text);color:var(--text);font:700 13px var(--body);text-transform:uppercase;letter-spacing:.08em;padding:9px 16px;border-radius:3px;cursor:pointer}
+.book:hover{background:var(--text);color:var(--bg)}
+.book[disabled]{border-color:var(--hot);color:var(--hot);background:transparent;cursor:default}
+
+.plans-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px}
+.toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+.toggle button{border:0;background:transparent;color:var(--mute);font:600 14px var(--body);padding:9px 20px;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.plan{background:var(--panel);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:12px}
+.plan.best{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
+.plan .tag{align-self:flex-start;background:var(--hot);color:#fff;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px}
+.plan h3{font-size:34px}
+.price{font:400 60px var(--display);line-height:1}
+.price small{font:500 15px var(--body);color:var(--mute)}
+.plan ul{list-style:none;padding:0;display:grid;gap:8px;color:var(--mute);font-size:15.5px;margin:6px 0 10px}
+.plan li::before{content:"+";color:var(--hot);font-weight:700;margin-right:10px}
+.plan .btn{margin-top:auto;text-align:center}
+
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.coach{background:var(--panel);border:1px solid var(--line)}
+.coach .ph{aspect-ratio:1/1;display:grid;place-items:center;font:400 72px var(--display);color:rgba(255,255,255,.9)}
+.coach div.info{padding:16px 18px}
+.coach h3{font-size:24px}
+.coach p{color:var(--mute);font-size:14.5px;margin-top:4px}
+
+.join{background:var(--hot);color:#fff}
+.join .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.join h2{font-size:clamp(44px,7vw,88px)}
+.join form{background:var(--bg);padding:28px;display:grid;gap:12px;color:var(--text)}
+.join label{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.join input,.join select{width:100%;margin-top:6px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px;font:400 16px var(--body);border-radius:3px}
+.join .msg{display:none;background:var(--panel);border-left:4px solid #7fd9a0;padding:12px 14px;font-size:15px}
+.join .btn{width:100%}
+
+footer{padding:34px 0;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .hero .wrap,.join .wrap{grid-template-columns:1fr}
+  .features,.coaches{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr}
+  nav{display:none}
+  .slot{grid-template-columns:70px 1fr;gap:10px 14px}
+  .slot .lvl,.slot .book{justify-self:start}
+}
+@media(max-width:480px){.features,.coaches{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" id="top"><i><span></span></i>Ironworks</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#why">The club</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#plans">Membership</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+  </ul></nav>
+  <a class="btn" href="#join">Free trial week</a>
+</div></header>
+
+<div class="hero">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>Lift. <span>Earn it.</span> Repeat.</h1>
+      <p>A serious strength gym in Pretoria East with coached classes, a full platform and rack floor, and a crowd that shows up at 5am. Beginners welcome. Excuses not.</p>
+      <div class="actions">
+        <a class="btn" href="#join">Start your free week</a>
+        <a class="btn line" href="#classes">See the timetable</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1,400 m²</b><span>Training floor</span></div>
+      <div class="stat"><b>5am to 9pm</b><span>Open weekdays</span></div>
+      <div class="stat"><b>42</b><span>Classes every week</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="why"><div class="wrap">
+  <div class="eyebrow">The club</div>
+  <h2 class="sec">Built for people who train</h2>
+  <p class="lead">No rows of mirrors and no upsells. Just the equipment and coaching that make you stronger.</p>
+  <div class="features">
+    <div class="feat">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20h32M9 12v16M31 12v16M14 15v10M26 15v10"/></svg>
+      <h3>Full strength floor</h3><p>8 power racks, 6 platforms, calibrated plates up to 25 kg and a dumbbell wall to 60 kg.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M8 35c0-8 5-12 12-12s12 4 12 12"/></svg>
+      <h3>Coached sessions</h3><p>Every class is capped at 14 people so your coach sees every rep.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 30c4-14 10-14 14-6s10 8 14-8"/><path d="M6 35h28"/></svg>
+      <h3>Progress tracking</h3><p>Log lifts in the app and see your numbers climb week after week.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M10 6h20v10a10 10 0 0 1-20 0V6Z"/><path d="M20 26v8M13 34h14"/></svg>
+      <h3>Recovery room</h3><p>Sauna, cold plunge and mobility zone, free for every member.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="classes" style="background:#101114"><div class="wrap">
+  <div class="eyebrow">Weekly timetable</div>
+  <h2 class="sec">Pick a day, grab a spot</h2>
+  <div class="tabs" role="tablist" aria-label="Day of the week" id="tabs"></div>
+  <div class="sched" id="sched" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <div class="plans-head">
+    <div>
+      <div class="eyebrow">Membership</div>
+      <h2 class="sec" style="margin-bottom:0">Simple pricing</h2>
+    </div>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" id="b-month" aria-pressed="true">Monthly</button>
+      <button type="button" id="b-year" aria-pressed="false">Annual, save 2 months</button>
+    </div>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Floor</h3>
+      <div class="price"><span data-m="499" data-y="4990">R499</span><small> / <span class="per">month</span></small></div>
+      <ul><li>Open gym 5am to 9pm</li><li>Strength floor and cardio</li><li>Locker room and showers</li><li>App and lift tracking</li></ul>
+      <a class="btn line" href="#join">Choose Floor</a>
+    </div>
+    <div class="plan best">
+      <span class="tag">Most popular</span>
+      <h3>Coached</h3>
+      <div class="price"><span data-m="799" data-y="7990">R799</span><small> / <span class="per">month</span></small></div>
+      <ul><li>Everything in Floor</li><li>Unlimited group classes</li><li>Sauna and cold plunge</li><li>Quarterly programme review</li></ul>
+      <a class="btn" href="#join">Choose Coached</a>
+    </div>
+    <div class="plan">
+      <h3>Personal</h3>
+      <div class="price"><span data-m="1899" data-y="18990">R1,899</span><small> / <span class="per">month</span></small></div>
+      <ul><li>Everything in Coached</li><li>4 one-on-one sessions a month</li><li>Nutrition guidance</li><li>Priority class booking</li></ul>
+      <a class="btn line" href="#join">Choose Personal</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="coaches" style="background:#101114"><div class="wrap">
+  <div class="eyebrow">Coaches</div>
+  <h2 class="sec">The people behind the bar</h2>
+  <div class="coaches">
+    <div class="coach"><div class="ph" style="background:linear-gradient(135deg,#ff4b2b,#8a1e0c)">TM</div><div class="info"><h3>Thabo Mokoena</h3><p>Head coach. Powerlifting, 12 years, national medallist.</p></div></div>
+    <div class="coach"><div class="ph" style="background:linear-gradient(135deg,#4d7db0,#1c3553)">LS</div><div class="info"><h3>Lerato Sithole</h3><p>Olympic lifting and mobility. Former provincial sprinter.</p></div></div>
+    <div class="coach"><div class="ph" style="background:linear-gradient(135deg,#d49a2a,#6b4a0c)">DK</div><div class="info"><h3>Dean Koch</h3><p>Conditioning and hybrid training. Ironman finisher.</p></div></div>
+    <div class="coach"><div class="ph" style="background:linear-gradient(135deg,#3f9a78,#16463a)">PN</div><div class="info"><h3>Priya Naidoo</h3><p>Beginners programme and nutrition. Registered dietitian.</p></div></div>
+  </div>
+</div></section>
+
+<div class="join" id="join"><div class="wrap" style="padding-top:72px;padding-bottom:72px">
+  <div>
+    <h2>Your first week is free</h2>
+    <p style="margin-top:16px;font-size:19px;max-width:26em">Book a walk-through with a coach, train all week, and decide after. No card needed.</p>
+  </div>
+  <form id="jform" novalidate>
+    <div><label for="j-name">Full name</label><input id="j-name" autocomplete="name"></div>
+    <div><label for="j-email">Email</label><input id="j-email" type="email" autocomplete="email"></div>
+    <div><label for="j-goal">Main goal</label>
+      <select id="j-goal"><option>Get stronger</option><option>Lose fat and build muscle</option><option>Learn to lift safely</option><option>Prepare for a competition</option></select></div>
+    <button class="btn" type="submit">Claim my free week</button>
+    <div class="msg" id="jmsg" role="status"></div>
+  </form>
+</div></div>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--text)">Ironworks Strength Club</b><br>221 Lois Avenue, Menlo Park, Pretoria</div>
+  <div>Mon to Fri 5am to 9pm &middot; Sat and Sun 7am to 2pm<br>Demo website by ZeeMag. Business details are fictional.</div>
+</div></footer>
+
+<script>
+var DATA={
+ Mon:[["05:30","Barbell Basics","Squat, press, pull. Technique first.","all","Thabo"],["12:15","Lunch Strength","45 minutes, upper body focus.","int","Lerato"],["17:30","Conditioning","Sleds, rowers and sandbags.","adv","Dean"],["18:45","Beginners Lift","Your first month, coached.","all","Priya"]],
+ Tue:[["05:30","Olympic Lifting","Snatch and clean and jerk.","adv","Lerato"],["12:15","Mobility Flow","Open hips and shoulders.","all","Lerato"],["17:30","Powerlifting Club","Squat, bench, deadlift.","int","Thabo"],["18:45","Hybrid Engine","Run, row, lift.","adv","Dean"]],
+ Wed:[["05:30","Barbell Basics","Squat, press, pull. Technique first.","all","Thabo"],["12:15","Lunch Strength","45 minutes, lower body focus.","int","Thabo"],["17:30","Conditioning","Sleds, rowers and sandbags.","adv","Dean"],["18:45","Beginners Lift","Your first month, coached.","all","Priya"]],
+ Thu:[["05:30","Hybrid Engine","Run, row, lift.","adv","Dean"],["12:15","Mobility Flow","Open hips and shoulders.","all","Lerato"],["17:30","Powerlifting Club","Squat, bench, deadlift.","int","Thabo"],["18:45","Strong Women","Strength fundamentals, all levels.","all","Priya"]],
+ Fri:[["05:30","Olympic Lifting","Snatch and clean and jerk.","adv","Lerato"],["12:15","Lunch Strength","45 minutes, full body.","int","Thabo"],["17:00","Friday Throwdown","Team workout and a cold plunge.","int","Dean"]],
+ Sat:[["08:00","Open Platform","Coaches on the floor, bring your plan.","all","Thabo"],["09:30","Strong Women","Strength fundamentals, all levels.","all","Priya"],["11:00","Community WOD","Partner workout, everyone welcome.","all","Dean"]],
+ Sun:[["08:00","Mobility and Sauna","Stretch, then 20 minutes in the heat.","all","Lerato"],["09:30","Beginners Lift","Your first month, coached.","all","Priya"]]
+};
+var LV={all:"All levels",int:"Intermediate",adv:"Advanced"};
+var days=Object.keys(DATA),tabs=document.getElementById('tabs'),sched=document.getElementById('sched');
+var booked={};
+function show(d){
+  Array.prototype.forEach.call(tabs.children,function(t){t.setAttribute('aria-selected',t.dataset.d===d)});
+  sched.innerHTML='';
+  DATA[d].forEach(function(c,i){
+    var id=d+i,row=document.createElement('div');row.className='slot';
+    row.innerHTML='<time>'+c[0]+'</time><div><h3>'+c[1]+'</h3><small>'+c[2]+' Coach '+c[4]+'.</small></div><span class="lvl '+c[3]+'">'+LV[c[3]]+'</span>';
+    var b=document.createElement('button');b.className='book';b.type='button';
+    b.textContent=booked[id]?'Booked':'Book spot';b.disabled=!!booked[id];
+    b.onclick=function(){booked[id]=1;b.textContent='Booked';b.disabled=true};
+    row.appendChild(b);sched.appendChild(row);
+  });
+}
+days.forEach(function(d){
+  var t=document.createElement('button');t.className='tab';t.type='button';t.setAttribute('role','tab');t.dataset.d=d;t.textContent=d;
+  t.onclick=function(){show(d)};tabs.appendChild(t);
+});
+var js=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(new Date().getDay()+6)%7];show(js);
+
+function setBilling(y){
+  document.getElementById('b-month').setAttribute('aria-pressed',!y);
+  document.getElementById('b-year').setAttribute('aria-pressed',y);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(el){
+    var v=y?el.dataset.y:el.dataset.m;el.textContent='R'+Number(v).toLocaleString('en-ZA').replace(/\s/g,',');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.per'),function(el){el.textContent=y?'year':'month'});
+}
+document.getElementById('b-month').onclick=function(){setBilling(false)};
+document.getElementById('b-year').onclick=function(){setBilling(true)};
+
+document.getElementById('jform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('j-name').value.trim(),m=document.getElementById('j-email').value.trim(),g=document.getElementById('jmsg');
+  g.style.display='block';
+  if(!n||m.indexOf('@')<1){g.style.borderColor='#ff4b2b';g.textContent='Enter your name and a valid email so we can send your pass.';return}
+  g.style.borderColor='#7fd9a0';g.textContent='Welcome, '+n.split(' ')[0]+'. Your free week pass is on its way to '+m+'. (Demo: nothing was sent.)';
+  this.reset();
+});
+</script>
+</body>
+</html>
